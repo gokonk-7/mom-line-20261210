@@ -18,12 +18,20 @@ from pathlib import Path
 
 LINE = "WHO ATE THE LAST PIECE OF CHICKEN? I COUNTED THEM."
 
+# Bounty gate: one line, 1-200 UTF-8 characters (this entry is 50).
+MAX_CHARS = 200
+
+
+def entry_line() -> str:
+    """The single submitted line, stripped of surrounding whitespace."""
+    return LINE.strip()
+
 
 def main() -> None:
-    text = LINE.strip()
+    text = entry_line()
     assert text, "entry must not be empty"
     assert "\n" not in text, "entry must be a single line"
-    assert 1 <= len(text) <= 200, f"entry is {len(text)} chars, must be 1-200"
+    assert 1 <= len(text) <= MAX_CHARS, f"entry is {len(text)} chars, must be 1-{MAX_CHARS}"
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "entry.txt"
